@@ -118,6 +118,8 @@ def test_day_12(test_input: AoCTestInputInteraface):
     solver = AoC2024Day12(data=test_input.input_data)
     if test_input.answer_a:
         assert solver.calculate_price() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_discounted_price() == int(test_input.answer_b)
 
 
 @parametrize_aoc_test(2024, 13)
@@ -212,6 +214,15 @@ def test_day_20(test_input: AoCTestInputInteraface):
         assert solver.count_cheats(min_safe_b, 20) == int(test_input.answer_b)
 
 
+@parametrize_aoc_test(2024, 21)
+def test_day_21(test_input: AoCTestInputInteraface):
+    solver = AoC2024Day21(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_complexity_sum(2) == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_complexity_sum(25) == int(test_input.answer_b)
+
+
 @parametrize_aoc_test(2024, 22)
 def test_day_22(test_input: AoCTestInputInteraface):
     solver = AoC2024Day22(data=test_input.input_data)
@@ -219,3 +230,28 @@ def test_day_22(test_input: AoCTestInputInteraface):
         assert solver.calc_secrets_sum() == int(test_input.answer_a)
     if test_input.answer_b:
         assert solver.get_best_sequence_price() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2024, 23)
+def test_day_23(test_input: AoCTestInputInteraface):
+    solver = AoC2024Day23(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.count_connected_triples() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_lan_party_password() == test_input.answer_b
+
+
+@parametrize_aoc_test(2024, 24)
+def test_day_24(test_input: AoCTestInputInteraface):
+    solver = AoC2024Day24(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_output() == int(test_input.answer_a)
+    if not test_input.is_example and test_input.answer_b:
+        assert solver.find_swapped_wires() == test_input.answer_b
+
+
+@parametrize_aoc_test(2024, 25)
+def test_day_25(test_input: AoCTestInputInteraface):
+    solver = AoC2024Day25(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.count_fitting_pairs() == int(test_input.answer_a)

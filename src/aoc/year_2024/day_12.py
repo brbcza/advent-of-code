@@ -30,7 +30,7 @@ class AoC2024Day12:
                 row.append(c)
             self._map.append(row)
 
-    def _cluster_map(self) -> set[set[tuple[int, int]]]:
+    def _cluster_map(self) -> list[set[tuple[int, int]]]:
         seen_points: set[tuple[int, int]] = set()
 
         def find_cluster(
@@ -92,8 +92,19 @@ class AoC2024Day12:
             perimeter += self._get_number_of_edges((r, c))
         return perimeter
 
-    def _get_side_count(self, cluster: list[tuple[int, int]]) -> int:
+    def _get_side_count(self, cluster: set[tuple[int, int]]) -> int:
         side_count = 0
+        # Every straight side ends at a corner, including corners around holes.
+        for r, c in cluster:
+            for dr, dc in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+                vertical = (r + dr, c) in cluster
+                horizontal = (r, c + dc) in cluster
+                diagonal = (r + dr, c + dc) in cluster
+                if not vertical and not horizontal:
+                    side_count += 1
+                elif vertical and horizontal and not diagonal:
+                    side_count += 1
+        return side_count
 
     def calculate_price(self) -> int:
         clusters = self._cluster_map()
@@ -107,10 +118,8 @@ class AoC2024Day12:
         clusters = self._cluster_map()
         discounted_price = 0
         for cluster in clusters:
-            corner_count = self._get_corner_count(cluster)
-            discounted_price += corner_count * len(cluster)
-            point = cluster.pop()
-            print(self._map[point[0]][point[1]], corner_count)
+            side_count = self._get_side_count(cluster)
+            discounted_price += side_count * len(cluster)
         return discounted_price
 
 
@@ -118,10 +127,10 @@ def main():
     puzzle = Puzzle(year=2024, day=12)
     solver = AoC2024Day12(data=puzzle.input_data)
     price = solver.calculate_price()
-    # discounted_price = solver.get_discounted_price()
+    discounted_price = solver.get_discounted_price()
 
     print(f"PART 1: Total price is {price}")
-    # print(f"PART 2: Total discounted price is {discounted_price}")
+    print(f"PART 2: Total discounted price is {discounted_price}")
 
 
 if __name__ == "__main__":

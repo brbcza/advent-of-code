@@ -1,4 +1,4 @@
-# (c) 2025 Filip Tefr
+# (c) 2024 Filip Tefr
 # https://adventofcode.com/2024/day/22
 from collections import defaultdict
 from collections import deque
