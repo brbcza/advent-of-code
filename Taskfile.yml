@@ -1,6 +1,6 @@
 # https://taskfile.dev
 
-version: '3'
+version: "3"
 
 vars:
     PYTHON: '{{if eq OS "windows"}}python{{else}}python3{{end}}'
@@ -12,7 +12,7 @@ env:
     POETRY_VIRTUALENVS_IN_PROJECT: true
 
 dotenv:
-    - "local.env"
+    - ".env"
 
 tasks:
     install:
@@ -28,14 +28,16 @@ tasks:
     pre-commit:
         desc: Runs git pre-commit hooks
         cmds:
-        - poetry run pre-commit run --all-files
+            - poetry run pre-commit run --all-files
 
     poetry-test:
         desc: Test the package
         vars:
             PYTEST_CMD: pytest -vv --junitxml={{.TEST_REPORT_PATH}}.xml
         cmds:
-            - cmd: poetry run coverage run --source=src/aoc -m {{.PYTEST_CMD}}
-              ignore_error: true
-            - poetry run coverage report --show-missing
-            - poetry run coverage xml -o {{.COVERAGE_REPORT_PATH}}.xml
+            - |
+                status=0
+                poetry run coverage run --source=src/aoc -m {{.PYTEST_CMD}} || status=$?
+                poetry run coverage report --show-missing || status=$?
+                poetry run coverage xml -o {{.COVERAGE_REPORT_PATH}}.xml || status=$?
+                exit "$status"
