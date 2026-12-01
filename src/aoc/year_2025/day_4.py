@@ -1,7 +1,5 @@
 # (c) 2025 Filip Tefr
 # https://adventofcode.com/2025/day/3
-from tkinter import Grid
-
 from aocd.models import Puzzle
 
 _Grid = set[tuple[int, int]]
@@ -24,7 +22,7 @@ class AoC2025Day4:
             if (dx, dy) != (0, 0)
         ]
 
-    def _can_be_accessed_by_forklift_impl(self, grid: Grid):
+    def _can_be_accessed_by_forklift_impl(self, grid: _Grid):
         accessed = _Grid()
         for point in grid:
             cnt = 0
