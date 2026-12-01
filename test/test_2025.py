@@ -1,3 +1,4 @@
+import pytest
 from aoc.year_2025 import *
 
 from . import AoCTestInputInteraface
@@ -60,3 +61,58 @@ def test_day_6(test_input: AoCTestInputInteraface):
         assert solver.get_problem_sum() == int(test_input.answer_a)
     if test_input.answer_b:
         assert solver.get_advanced_problem_sum() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 7)
+def test_day_7(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day7(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.count_splits() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.count_timelines() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 8)
+def test_day_8(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day8(data=test_input.input_data)
+    num_connections = 10 if test_input.is_example else 1000
+    if test_input.answer_a:
+        assert solver.get_circuit_size_product(num_connections) == int(
+            test_input.answer_a
+        )
+    if test_input.answer_b:
+        assert solver.get_last_connection_product() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 9)
+def test_day_9(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day9(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_largest_rectangle() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_largest_contained_rectangle() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 10)
+def test_day_10(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day10(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_minimum_light_presses() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_minimum_joltage_presses() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 11)
+def test_day_11(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day11(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.count_paths() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.count_server_paths() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2025, 12)
+def test_day_12(test_input: AoCTestInputInteraface):
+    solver = AoC2025Day12(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.count_fitting_regions() == int(test_input.answer_a)

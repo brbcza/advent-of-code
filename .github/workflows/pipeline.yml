@@ -3,7 +3,7 @@ name: Run AoC unit tests
 on:
   push:
     branches:
-      - '**'
+      - "**"
   pull_request:
     branches:
       - main
@@ -17,25 +17,16 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v2
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.13.1
+        uses: actions/checkout@v7
 
       - name: Install pipx and poetry
         run: |
-          # Install pipx (Python package manager)
-          python -m pip install --upgrade pip
           python -m pip install pipx
-          # Ensure pipx binary path is included
           python -m pipx ensurepath
-          # Install poetry using pipx
           pipx install poetry
 
       - name: Install Task
-        uses: arduino/setup-task@v2
+        uses: arduino/setup-task@v3.0.0
         with:
           version: 3.x
           repo-token: ${{ secrets.GITHUB_TOKEN }}
@@ -49,7 +40,8 @@ jobs:
           task poetry-test
 
       - name: Upload test reports
-        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: |
