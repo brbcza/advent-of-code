@@ -34,6 +34,8 @@ def main():
     print(f"PART 1: Multiplication of most common IDs is {most_common_ids}")
     print(f"PART 2: Multiplication of least common IDs is {least_common_ids}")
 
+    return most_common_ids, least_common_ids
+
 
 if __name__ == "__main__":
     main()
