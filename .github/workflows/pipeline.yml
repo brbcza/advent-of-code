@@ -4,9 +4,13 @@ on:
   push:
     branches:
       - "**"
+    paths:
+      - "src/aoc/year_*/**"
   pull_request:
     branches:
       - main
+    paths:
+      - "src/aoc/year_*/**"
 
 jobs:
   run-unit-tests:
