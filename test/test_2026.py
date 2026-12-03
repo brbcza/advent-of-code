@@ -15,9 +15,22 @@ def test_day_1(test_input: AoCTestInputInteraface):
 
 
 @parametrize_aoc_test(2026, 2)
-def test_day_1(test_input: AoCTestInputInteraface):
+def test_day_2(test_input: AoCTestInputInteraface):
+    if test_input.input_data.endswith("..."):
+        return
     solver = AoC2026Day2(data=test_input.input_data)
     if test_input.answer_a:
         assert solver.get_robot_distance() == int(test_input.answer_a)
     if test_input.answer_b:
         assert solver.find_longest_distance() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2026, 3)
+def test_day_3(test_input: AoCTestInputInteraface):
+    if test_input.is_example:
+        return
+    solver = AoC2026Day3(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_square_cnt() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_square_cnt_w_rot() == int(test_input.answer_b)
