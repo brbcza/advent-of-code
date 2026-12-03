@@ -44,7 +44,7 @@ def main():
     print(f"PART 1: Robot travel distance is {distance}")
     print(f"PART 2: Longest robot travel distance is {longest_distance}")
 
-    return distance, None
+    return distance, longest_distance
 
 
 if __name__ == "__main__":
