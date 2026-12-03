@@ -6,7 +6,7 @@ authors = [
     {name = "Filip Tefr",email = "x.x@x.x"}
 ]
 readme = "README.md"
-license = ""
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
     "numpy (>=2.2.1,<3.0.0)",
