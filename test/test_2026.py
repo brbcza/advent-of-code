@@ -34,3 +34,14 @@ def test_day_3(test_input: AoCTestInputInteraface):
         assert solver.get_square_cnt() == int(test_input.answer_a)
     if test_input.answer_b:
         assert solver.get_square_cnt_w_rot() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2026, 4)
+def test_day_4(test_input: AoCTestInputInteraface):
+    if test_input.is_example:
+        return
+    solver = AoC2026Day4(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.get_instruction_cnt() == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.get_instruction_flat() == int(test_input.answer_b)
