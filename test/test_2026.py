@@ -45,3 +45,14 @@ def test_day_4(test_input: AoCTestInputInteraface):
         assert solver.get_instruction_cnt() == int(test_input.answer_a)
     if test_input.answer_b:
         assert solver.get_instruction_flat() == int(test_input.answer_b)
+
+
+@parametrize_aoc_test(2026, 5)
+def test_day_4(test_input: AoCTestInputInteraface):
+    if test_input.is_example:
+        return
+    solver = AoC2026Day5(data=test_input.input_data)
+    if test_input.answer_a:
+        assert solver.reacheable_in_sum(max_ops=3) == int(test_input.answer_a)
+    if test_input.answer_b:
+        assert solver.reacheable_in_sum(max_ops=2**32) == int(test_input.answer_b)
